@@ -1,0 +1,26 @@
+body {
+  font-family: sans-serif;
+  margin: 2em;
+  background: #fff;
+}
+form {
+  margin-top: 2em;
+}
+.file-input {
+  display: none;
+}
+.file-label {
+  display: inline-block;
+  font-size: 1.2em;
+  padding: 0.5em 1em;
+  background: #007bff;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 1em;
+}
+button {
+  font-size: 1.2em;
+  padding: 0.5em 1em;
+  cursor: pointer;
+}
