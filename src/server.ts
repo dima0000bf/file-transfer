@@ -3,10 +3,8 @@ import qrcode from 'qrcode-terminal';
 import multer from 'multer';
 import path from 'path';
 import os from 'os';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import css from './style.css';
+import fs from 'fs';
 
 const app = express();
 const PORT = 3000;
@@ -26,8 +24,6 @@ function getLanIp(): string | null {
 const lanIp = getLanIp();
 const url = lanIp ? `http://${lanIp}:${PORT}` : `http://localhost:${PORT}`;
 
-app.use('/style.css', express.static(path.join(__dirname, 'style.css')));
-
 app.get('/', (req, res) => {
   res.send(`
     <!DOCTYPE html>
@@ -36,7 +32,7 @@ app.get('/', (req, res) => {
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>WiFi LAN File Transfer</title>
-      <link rel="stylesheet" href="/style.css">
+      <style>${css}</style>
     </head>
     <body>
       <h1>WiFi LAN File Transfer</h1>
@@ -69,8 +65,13 @@ app.get('/', (req, res) => {
   `);
 });
 
-// Set up multer to save files to the Desktop with original filename
-const desktopDir = path.join(os.homedir(), 'Desktop');
+const desktopDir = path.join(os.homedir(), 'Desktop', 'file-transfer');
+
+// Ensure the directory exists
+if (!fs.existsSync(desktopDir)) {
+  fs.mkdirSync(desktopDir, { recursive: true });
+}
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, desktopDir);
