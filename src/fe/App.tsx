@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { xhr } from './util/xhr'
+import { xhr } from '../util/xhr'
 import './App.css'
 
 function App() {
