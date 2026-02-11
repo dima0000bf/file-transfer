@@ -4,7 +4,7 @@
   margin: 0 auto;
 }
 
-.file-label {
+.fileLabel {
   display: inline-block;
   font-size: 1.2em;
   padding: 0.5em 1em;
@@ -15,15 +15,15 @@
   margin-bottom: 1em;
 }
 
-.file-input {
+.fileInput {
   display: none;
 }
 
-.file-list {
+.fileList {
   margin-top: 1em;
 }
 
-.file-list ul {
+.fileList ul {
   margin: 0;
   padding: 0;
   list-style: inside;
@@ -38,31 +38,19 @@
   color: #fff;
 }
 
-.button-upload {
+.buttonUpload {
   background: #007bff;
 }
 
-.button-cancel {
+.buttonCancel {
   background: #dc3545;
 }
 
-.progress-container {
+.progressContainer {
   margin-top: 1em;
 }
 
-.progress-bar {
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 20px;
-  background: #007bff;
-  transition: width 0.3s ease;
-}
-
-.progress-text {
+.progressText {
   margin: 0;
 }
 
@@ -72,12 +60,12 @@
   border-radius: 4px;
 }
 
-.message-success {
+.messageSuccess {
   background: #d4edda;
   color: #155724;
 }
 
-.message-error {
+.messageError {
   background: #f8d7da;
   color: #721c24;
 }

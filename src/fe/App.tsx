@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { xhr } from '../util/xhr'
-import './App.css'
+import { ProgressBar } from './components/ProgressBar/ProgressBar'
+import styles from './App.module.css'
 
 function App() {
   const [files, setFiles] = useState<FileList | null>(null)
@@ -39,7 +40,12 @@ function App() {
         method: 'POST',
         url: '/api/upload',
         data: formData,
-        onProgress: (p) => setProgress(p),
+        onUploadProgress: (e) => {
+          if (e.lengthComputable) {
+            const p = Math.round((e.loaded / e.total) * 100)
+            setProgress(p)
+          }
+        },
         onLoad: () => {
           setMessage({ type: 'success', text: 'Upload successful!' })
         },
@@ -58,11 +64,11 @@ function App() {
   }
 
   return (
-    <div className="container">
+    <div className={styles.container}>
       <h1>WiFi LAN File Transfer</h1>
 
       <form onSubmit={(e) => { e.preventDefault(); handleUpload(); }}>
-        <label htmlFor="files" className="file-label">
+        <label htmlFor="files" className={styles.fileLabel}>
           Choose files to upload
         </label>
         <input
@@ -72,11 +78,11 @@ function App() {
           multiple
           onChange={handleFileChange}
           disabled={uploading}
-          className="file-input"
+          className={styles.fileInput}
         />
 
         {files && files.length > 0 && (
-          <div className="file-list">
+          <div className={styles.fileList}>
             <ul>
               {Array.from(files).map((file, idx) => (
                 <li key={idx}>{file.name}</li>
@@ -86,14 +92,14 @@ function App() {
               <button
                 type="button"
                 onClick={() => abortRef.current?.()}
-                className="button button-cancel"
+                className={`${styles.button} ${styles.buttonCancel}`}
               >
                 Cancel
               </button>
             ) : (
               <button
                 type="submit"
-                className="button button-upload"
+                className={`${styles.button} ${styles.buttonUpload}`}
               >
                 Upload
               </button>
@@ -103,19 +109,14 @@ function App() {
       </form>
 
       {uploading && (
-        <div className="progress-container">
-          <div className="progress-bar">
-            <div
-              className="progress-fill"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-          <p className="progress-text">{progress}%</p>
+        <div className={styles.progressContainer}>
+          <ProgressBar progress={progress} />
+          <p className={styles.progressText}>{progress}%</p>
         </div>
       )}
 
       {message && (
-        <div className={`message message-${message.type}`}>
+        <div className={`${styles.message} ${message.type === 'success' ? styles.messageSuccess : styles.messageError}`}>
           {message.text}
         </div>
       )}

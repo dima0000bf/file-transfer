@@ -1,0 +1,30 @@
+@keyframes shiftGradient {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.progressBar {
+  --back: #ffede3;
+  --line: #ffd2ba;
+  --progress: #ffa778;
+  
+  width: 100%;
+  border-radius: 1px;
+  border: 1px solid var(--progress);
+  background-color: var(--back);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--back),
+    var(--back) 4px,
+    var(--line) 4px,
+    var(--line) 5px
+  );
+  animation: shiftGradient 100s linear infinite;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 10px;
+  background-color: var(--progress);
+  transition: width 0.3s ease;
+}

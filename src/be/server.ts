@@ -76,7 +76,7 @@ async function start() {
   app.listen(PORT, lanIp || '', () => {
     process.stdout.setEncoding('utf-8');
 
-    QRCode.toString(url, { type: 'terminal', small: true }, (_, qr) => {
+    QRCode.toString(url, { type: 'terminal', small: true, color: {light: '#ffffff'} }, (_, qr) => {
       console.log(`Server: ${url}`);
       console.log(`Vite: ${viteUrl}`);
       console.log(qr);
