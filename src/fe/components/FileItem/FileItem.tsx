@@ -76,13 +76,11 @@ export const FileItem = ({
     <div className={styles.fileItem}>
       <div className={styles.content}>
         <div className={styles.fileName}>{file.name}</div>
-        <ProgressBar progress={50} />
+        <ProgressBar progress={progress} />
       </div>
-      {true && (
+      {uploading && (
         <Button
-          design='corners'
-          cornerSize='4px'
-
+          design='flat'
           onClick={() => abortRef.current?.()}
           className={styles.cancelButton}
         >

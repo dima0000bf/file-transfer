@@ -4,6 +4,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   design?:
     | 'corners'
     | '3d'
+    | 'flat'
   cornerSize?: string
   cornerThick?: string
 }

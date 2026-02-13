@@ -1,3 +1,5 @@
+@use '../../functions' as *;
+
 @keyframes shiftGradient {
   0% { background-position: 0 0; }
   100% { background-position: 1000px 0; }
@@ -8,13 +10,7 @@
   border-radius: 1px;
   border: 1px solid var(--border0);
   background-color: var(--back0);
-  background-image: repeating-linear-gradient(
-    -55deg,
-    var(--back0),
-    var(--back0) 4px,
-    var(--line) 4px,
-    var(--line) 5px
-  );
+  background-image: lines(-55deg, var(--back0), var(--line), 4px, 2px);
   animation: shiftGradient 100s linear infinite;
   overflow: hidden;
 }

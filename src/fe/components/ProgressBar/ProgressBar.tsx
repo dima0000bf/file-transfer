@@ -1,4 +1,4 @@
-import styles from './ProgressBar.module.css'
+import styles from './ProgressBar.module.scss'
 
 interface ProgressBarProps {
   progress: number

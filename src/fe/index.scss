@@ -11,6 +11,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 50px 8px 8px 8px;
@@ -26,10 +30,12 @@ h1 {
 
 @media (prefers-color-scheme: light) {
   :root {
-    --back0: #fff9f5;
-    --back1: #fff2e9;
-    --line: #ffd2ba;
+    --back0: #fff5ed;
+    --back1: #ffe2ce;
+    --line: #ffbe9b;
     --border0: #ff8c42;
+    --border-success0: #3ec72e;
+    --border-error0: #c72e2e;
     
     color: #213547;
     background-color: #ffffff;

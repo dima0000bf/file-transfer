@@ -17,7 +17,7 @@ header {
   top: 0;
 
   z-index: 1;
-  background-color: var(--back0);
+  background-color: var(--back1);
 
   padding: 0 5px;
 }
@@ -84,43 +84,3 @@ h1 {
   list-style: inside;
 }
 
-.button {
-  font-size: 1.2em;
-  padding: 0.5em 1em;
-  cursor: pointer;
-  border: none;
-  border-radius: 4px;
-  color: #fff;
-}
-
-.buttonUpload {
-  background: #007bff;
-}
-
-.buttonCancel {
-  background: #dc3545;
-}
-
-.progressContainer {
-  margin-top: 1em;
-}
-
-.progressText {
-  margin: 0;
-}
-
-.message {
-  margin-top: 1em;
-  padding: 0.5em;
-  border-radius: 4px;
-}
-
-.messageSuccess {
-  background: #d4edda;
-  color: #155724;
-}
-
-.messageError {
-  background: #f8d7da;
-  color: #721c24;
-}
