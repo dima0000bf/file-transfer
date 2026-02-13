@@ -1,0 +1,71 @@
+@use '../../_functions.scss' as *;
+
+.button {
+  display: inline-block;
+  position: relative;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  font-family: monospace, sans-serif;
+
+  .borderLayer {
+    position: relative;
+    border: 2px solid var(--border0);
+    border-radius: 3px;
+    background-color: var(--back0);
+    padding: 8px 16px;
+    width: inherit;
+    height: inherit;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    transform: translate(3px, -5px);
+    transition: transform 0.065s;
+
+    &:hover {
+      background-color: var(--back1);
+    }
+
+    &:active {
+    transform: translate(0);
+
+    }
+  }
+  
+  .basement {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--border0);
+    border-radius: 3px;
+    background-color: var(--back0);
+    
+    background-image: lines(-55deg, var(--back0), var(--line), 3px, 5px);
+  }
+
+  &[data-design='corners'] {
+    .basement {
+      display: none;
+    }
+
+    .borderLayer {
+      transform: none;
+      border: none;
+      border-radius: 0;
+
+      @include corners(var(--border0), var(--corner-thick), var(--corner-size));
+
+      &:hover {
+        background-color: var(--border0);
+      }
+      &:active {
+        background-color: var(--back1);
+      }
+    }
+  }
+}
+

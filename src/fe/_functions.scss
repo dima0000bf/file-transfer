@@ -1,0 +1,27 @@
+@function lines($angle, $col1, $col2, $width1, $width2) {
+  $stop1: $width1;
+  $stop2: $width1 + $width2;
+
+  @return repeating-linear-gradient(
+    $angle,
+    $col1,
+    $col1 $stop1,
+    $col2 $stop1,
+    $col2 $stop2
+  );
+}
+
+@mixin corners($color, $thick, $length) {
+  background:
+    linear-gradient(to right, $color $thick, transparent $thick) 0 0,
+    linear-gradient(to right, $color $thick, transparent $thick) 0 100%,
+    linear-gradient(to left, $color $thick, transparent $thick) 100% 0,
+    linear-gradient(to left, $color $thick, transparent $thick) 100% 100%,
+    linear-gradient(to bottom, $color $thick, transparent $thick) 0 0,
+    linear-gradient(to bottom, $color $thick, transparent $thick) 100% 0,
+    linear-gradient(to top, $color $thick, transparent $thick) 0 100%,
+    linear-gradient(to top, $color $thick, transparent $thick) 100% 100%;
+
+  background-repeat: no-repeat;
+  background-size: $length $length;
+}
